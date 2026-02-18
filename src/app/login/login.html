@@ -1,0 +1,50 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>Benvenuto</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        
+          <!-- MATRICOLA -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Matricola</mat-label>
+          <input matInput formControlName="matricola" placeholder="matricola" autofocus>
+          <!-- <mat-error *ngIf="loginForm.get('matricola')?.invalid">{{ getErrorMessage() }}</mat-error> -->
+        </mat-form-field>
+
+         <!-- PASSWORD -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <!-- Il tipo cambia dinamicamente tra 'password' e 'text' -->
+          <input matInput [type]="hide ? 'password' : 'text'" formControlName="password">
+          
+          <!-- BOTTONE OCCHIO (Mostra/Nascondi) -->
+          <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Nascondi password'" type="button">
+            <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            La password è obbligatoria
+          </mat-error>
+        </mat-form-field>
+
+        <!-- BOTTONE RESET PASSWORD -->
+        <div class="actions-row">
+          <button mat-button type="button" color="primary" (click)="onReset()">
+            Password dimenticata?
+          </button>
+        </div>
+
+        <!-- BOTTONE ACCEDI -->
+        <div class="submit-row">
+          <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
+            Accedi
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
